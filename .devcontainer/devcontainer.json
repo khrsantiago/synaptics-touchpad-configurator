@@ -5,13 +5,13 @@
   "workspaceFolder": "/workspace",
   // "runArgs": ["--env-file", ".env"],
   "mounts": [
-    // Esto asegura que el socket del agente SSH sea visible dentro
+    // Ensure the SSH agent socket is visible inside the container
     "source=${localEnv:SSH_AUTH_SOCK},target=/tmp/ssh-agent.socket,type=bind"
   ],
   "containerEnv": {
     "SSH_AUTH_SOCK": "/tmp/ssh-agent.socket"
   },
-  // Configuración de la interfaz del editor dentro del contenedor
+  // Editor interface configuration inside the container
   "customizations": {
     "vscode": {
       "settings": {
@@ -23,13 +23,13 @@
         }
       },
       "extensions": [
-        "ms-python.python", // Extensión para lenguaje (ajustar según proyecto)
+        "ms-python.python", // Language extension (adjust per project)
         "ms-python.vscode-pylint"
       ]
     }
   },
-  // Al terminar, el contenedor se detiene para no consumir recursos
+  // Stop the container on close to avoid consuming resources
   "shutdownAction": "stopCompose",
-  // Usuario que usará el editor dentro del contenedor
+  // User that will use the editor inside the container
   "remoteUser": "devuser"
 }

@@ -5,22 +5,22 @@ services:
       dockerfile: Dockerfile
     
     volumes:
-      # Monta la carpeta actual del proyecto en /workspace dentro del contenedor
+      # Mount the current project folder into /workspace inside the container
       - ..:/workspace:cached
     
-    # Mantiene el contenedor vivo
+    # Keep the container alive
     command: sleep infinity
 
-    # --- SEGURIDAD REFORZADA ---
+    # --- HARDENED SECURITY ---
     security_opt:
-      - no-new-privileges:true # Impide que procesos ganen más permisos de los que ya tienen
+      - no-new-privileges:true # Prevents processes from gaining more privileges than they already have
     
     cap_drop:
-      - ALL # Quita todos los permisos especiales del kernel
+      - ALL # Remove all special kernel capabilities
     
     extra_hosts:
       - "host.docker.internal:host-gateway"
     
-    # Si necesitas depurar (debugging) podrías necesitar añadir:
+    # If you need debugging you might need to add:
     # cap_add:
     #   - SYS_PTRACE

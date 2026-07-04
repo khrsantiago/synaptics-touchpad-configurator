@@ -1,11 +1,11 @@
-# Puedes cambiar 'python:3.11-slim' por 'node:lts', 'gcc:latest', etc.
+# Change 'python:3.11-slim' to 'node:lts', 'gcc:latest', etc. as needed
 FROM python:3.11-slim
 
-# Evita que Python genere archivos .pyc y permite ver logs en tiempo real
+# Prevent Python from generating .pyc files and enable real-time log output
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-# Instalación de herramientas básicas de sistema
+# Install basic system tools
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     curl \
@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     openssh-client \
     && rm -rf /var/lib/apt/lists/*
 
-# Crear un usuario para desarrollo (evitamos usar root)
+# Create a development user (avoid using root)
 ARG USERNAME=devuser
 ARG USER_UID=1000
 ARG USER_GID=$USER_UID
@@ -25,7 +25,7 @@ RUN groupadd --gid $USER_GID $USERNAME \
     && echo $USERNAME ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/$USERNAME \
     && chmod 0440 /etc/sudoers.d/$USERNAME
 
-# 2. Instalar Oh My Zsh para el devuser
+# Install Oh My Zsh for devuser
 USER $USERNAME
 RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 RUN git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions \
@@ -33,5 +33,5 @@ RUN git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.
 
 WORKDIR /workspace
 
-# Aseguramos que las herramientas instaladas por el usuario estén en el PATH
+# Ensure user-installed tools are in PATH
 ENV PATH="/home/$USERNAME/.local/bin:${PATH}"

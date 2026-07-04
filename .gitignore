@@ -1,8 +1,8 @@
-# Ignore archivos de configuración
+# Configuration files
 .config/
 .vscode/
 
-# Ignore archivos de compilación y caché
+# Build and cache
 __pycache__/
 **__pycache__/
 build/
@@ -11,19 +11,19 @@ dist/
 *.o
 *.obj
 
-# Ignore archivos de ejecución
+# Runtime
 venv/
 
-# Ignore archivos binarios
+# Binary files
 *.dll
 *.exe
 
-# Ignore extensiones de IDE
+# IDE extensions
 .project
 .settings/
 .idea/
 
-# Ignore otros archivos que no sean necesarios
+# OS files
 Thumbs.db
 ehthumbs.db
 .DS_Store

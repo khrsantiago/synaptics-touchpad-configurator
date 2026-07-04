@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "synaptics-touchpad-configurator"
+version = "1.0.0"
+description = "GTK4/Libadwaita GUI for configuring Synaptics touchpad drivers"
+readme = "README.md"
+authors = [{ name = "Khristopher Santiago" }]
+license = { text = "GPL-3.0-only" }
+requires-python = ">=3.10"
+keywords = ["synaptics", "touchpad", "gtk4", "libadwaita", "configuration"]
+
+[project.urls]
+Repository = "https://github.com/khrsantiago/synaptics-touchpad-configurator"
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
