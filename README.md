@@ -5,6 +5,14 @@
 
 A modern GTK4/Libadwaita GUI for configuring Synaptics touchpad drivers on Linux. Provides real-time settings application with persistent save via `synclient`.
 
+## Screenshots
+
+![General](screenshots/general.png)
+![Clicking](screenshots/clicking.png)
+![Scrolling](screenshots/scrolling.png)
+![Advanced](screenshots/advanced.png)
+![Test Settings](screenshots/test.png)
+
 ## Features
 
 - **Real-time configuration** — changes apply instantly as you adjust widgets (300ms debounce)
