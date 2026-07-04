@@ -1,0 +1,29 @@
+# Ignore archivos de configuración
+.config/
+.vscode/
+
+# Ignore archivos de compilación y caché
+__pycache__/
+**__pycache__/
+build/
+dist/
+*.egg-info
+*.o
+*.obj
+
+# Ignore archivos de ejecución
+venv/
+
+# Ignore archivos binarios
+*.dll
+*.exe
+
+# Ignore extensiones de IDE
+.project
+.settings/
+.idea/
+
+# Ignore otros archivos que no sean necesarios
+Thumbs.db
+ehthumbs.db
+.DS_Store

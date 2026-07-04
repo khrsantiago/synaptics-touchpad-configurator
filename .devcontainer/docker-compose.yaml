@@ -1,0 +1,26 @@
+services:
+  dev-env:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    volumes:
+      # Monta la carpeta actual del proyecto en /workspace dentro del contenedor
+      - ..:/workspace:cached
+    
+    # Mantiene el contenedor vivo
+    command: sleep infinity
+
+    # --- SEGURIDAD REFORZADA ---
+    security_opt:
+      - no-new-privileges:true # Impide que procesos ganen más permisos de los que ya tienen
+    
+    cap_drop:
+      - ALL # Quita todos los permisos especiales del kernel
+    
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    
+    # Si necesitas depurar (debugging) podrías necesitar añadir:
+    # cap_add:
+    #   - SYS_PTRACE

@@ -1,0 +1,35 @@
+{
+  "name": "Secure Development Environment",
+  "dockerComposeFile": "docker-compose.yaml",
+  "service": "dev-env",
+  "workspaceFolder": "/workspace",
+  // "runArgs": ["--env-file", ".env"],
+  "mounts": [
+    // Esto asegura que el socket del agente SSH sea visible dentro
+    "source=${localEnv:SSH_AUTH_SOCK},target=/tmp/ssh-agent.socket,type=bind"
+  ],
+  "containerEnv": {
+    "SSH_AUTH_SOCK": "/tmp/ssh-agent.socket"
+  },
+  // Configuración de la interfaz del editor dentro del contenedor
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "terminal.integrated.profiles.linux": {
+          "zsh": {
+            "path": "/usr/bin/zsh"
+          }
+        }
+      },
+      "extensions": [
+        "ms-python.python", // Extensión para lenguaje (ajustar según proyecto)
+        "ms-python.vscode-pylint"
+      ]
+    }
+  },
+  // Al terminar, el contenedor se detiene para no consumir recursos
+  "shutdownAction": "stopCompose",
+  // Usuario que usará el editor dentro del contenedor
+  "remoteUser": "devuser"
+}
